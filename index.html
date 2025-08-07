@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DilMil Gaya ❤️ Love Calculator</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Great+Vibes&display=swap" rel="stylesheet" />
+<style>
+  /* Common styles */
+  body {
+    margin: 0; padding: 0; font-family: 'Poppins', sans-serif;
+    color: white;
+    display: flex; justify-content: center; align-items: center; min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    transition: background 0.5s ease;
+  }
+  .container {
+    background: rgba(255 255 255 / 0.15);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255,105,180,0.5);
+    max-width: 320px;
+    width: 100%;
+    z-index: 10;
+    position: relative;
+    transition: background 0.5s ease, box-shadow 0.5s ease;
+  }
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #ff4d6d;
+    text-shadow: 0 0 10px #ff4d6d;
+    transition: color 0.5s ease, text-shadow 0.5s ease;
+  }
+  input {
+    width: 100%; padding: 12px; margin: 10px 0; border-radius: 10px; border: none; font-size: 16px;
+  }
+  button {
+    width: 100%; padding: 14px; border-radius: 25px; border: none; background: #ff4d6d;
+    color: white; font-weight: 700; font-size: 18px; cursor: pointer;
+    transition: transform 0.25s ease, background 0.3s ease;
+  }
+  button:hover {
+    transform: scale(1.05);
+    background: #ff2a4d;
+  }
+  #themeToggleBtn {
+    margin-top: 15px;
+    background: #fff;
+    color: #ff4d6d;
+    font-weight: 600;
+  }
+  #themeToggleBtn:hover {
+    background: #ff4d6d;
+    color: white;
+  }
+  .footer {
+    margin-top: 20px; font-size: 14px; opacity: 0.8;
+    color: white;
+    text-align: center;
+    user-select: none;
+    position: relative;
+    z-index: 10;
+    font-family: 'Poppins', sans-serif;
+    transition: color 0.5s ease;
+  }
+  /* Modal styles */
+  #resultModal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999;
+    transition: background 0.5s ease;
+  }
+  #resultContent {
+    background: #fff; 
+    color: #000; 
+    padding: 25px 20px; 
+    border-radius: 20px;
+    max-width: 320px; 
+    width: 90vw;
+    text-align: center; 
+    position: relative;
+    box-shadow:
+      5px 5px 15px rgba(0,0,0,0.2),
+      -5px -5px 15px rgba(255,77,109,0.5);
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
+    transform-style: preserve-3d;
+    perspective: 800px;
+    transform: rotateX(8deg) rotateY(-10deg);
+  }
+  #resultContent.pinkTheme {
+    background: #fff;
+    color: #000;
+  }
+  #resultContent.redTheme {
+    background: #3a0000;
+    color: #ffccd5;
+    box-shadow:
+      5px 5px 20px rgba(255, 20, 70, 0.8),
+      -5px -5px 20px rgba(255, 85, 105, 0.7);
+  }
+  #resultContent h2 {
+    margin-bottom: 10px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: #ff4d6d;
+    text-shadow: 0 0 12px #ff4d6d;
+    transition: color 0.5s ease, text-shadow 0.5s ease;
+  }
+  #resultContent.redTheme h2 {
+    color: #ff7a9b;
+    text-shadow: 0 0 15px #ff7a9b;
+  }
+  #resultContent p {
+    font-size: 1.05em; 
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  #resultContent img {
+    max-width: 100px; 
+    margin: 8px auto 15px;
+    filter: drop-shadow(0 0 10px #ff4d6d);
+    transition: filter 0.5s ease;
+  }
+  #resultContent.redTheme img {
+    filter: drop-shadow(0 0 15px #ff85a2);
+  }
+  #resultContent button {
+    margin: 6px 10px 0 10px; padding: 10px 25px; border-radius: 25px;
+    border: none; cursor: pointer;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    background: #ff4d6d;
+    color: white;
+    font-size: 1em;
+    transition: background 0.3s ease;
+  }
+  #resultContent button:hover {
+    background: #ff2a4d;
+  }
+  #closeBtn {
+    position: absolute; top: 12px; right: 16px; font-size: 26px;
+    cursor: pointer; user-select: none;
+    color: #ff4d6d;
+    transition: color 0.5s ease;
+  }
+  #resultContent.redTheme #closeBtn {
+    color: #ff7a9b;
+  }
+  /* Percentage styling */
+  #resultContent .percent {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    font-weight: 900;
+    margin: 15px 0 25px 0;
+    color: #ff4d6d;
+    text-shadow: 0 0 25px #ff4d6d;
+    transition: color 0.5s ease, text-shadow 0.5s ease;
+  }
+  #resultContent.redTheme .percent {
+    color: #ff85a2;
+    text-shadow: 0 0 25px #ff85a2;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: fixed;
+    font-size: 18px;
+    user-select: none;
+    pointer-events: none;
+    animation-name: floatUp;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+    opacity: 0.9;
+    color: #ff2a55;
+    text-shadow: 0 0 7px #ff2a55;
+    z-index: 1;
+  }
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(-150vh) scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  /* Pink theme */
+  body.pinkTheme {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+  }
+  body.pinkTheme .container {
+    background: rgba(255 255 255 / 0.15);
+    box-shadow: 0 0 20px rgba(255,105,180,0.5);
+  }
+  body.pinkTheme h1 {
+    color: #ff4d6d;
+    text-shadow: 0 0 10px #ff4d6d;
+  }
+  body.pinkTheme .footer {
+    color: white;
+  }
+
+  /* Red theme */
+  body.redTheme {
+    background: linear-gradient(135deg, #6b0000, #a00000);
+    color: #ffccd5;
+  }
+  body.redTheme .container {
+    background: rgba(255 255 255 / 0.1);
+    box-shadow: 0 0 20px rgba(255, 50, 50, 0.6);
+  }
+  body.redTheme h1 {
+    color: #ff4d6d;
+    text-shadow: 0 0 10px #ff4d6d;
+  }
+  body.redTheme .footer {
+    color: #ffccd5;
+  }
+
+  /* ===== Responsive (phone) tweaks ===== */
+  @media (max-width: 480px) {
+    .container {
+      padding: 20px 15px;
+      max-width: 90vw;
+    }
+    h1 {
+      font-size: 2.5rem;
+    }
+    input {
+      font-size: 18px;
+      padding: 14px;
+    }
+    button {
+      font-size: 20px;
+      padding: 16px;
+      border-radius: 30px;
+    }
+    #resultContent {
+      padding: 20px 15px;
+      max-width: 90vw;
+      transform: rotateX(6deg) rotateY(-7deg);
+    }
+    #resultContent h2 {
+      font-size: 2rem;
+    }
+    #resultContent .percent {
+      font-size: 3.5rem;
+    }
+    #resultContent p {
+      font-size: 1em;
+    }
+    #resultContent img {
+      max-width: 90px;
+      margin: 8px auto 15px;
+    }
+  }
+</style>
+</head>
+<body class="pinkTheme">
+
+  <div class="container">
+    <h1>DilMil Gaya ❤️</h1>
+    <form id="loveForm">
+      <input type="text" id="yourName" placeholder="Your Name" autocomplete="off" required />
+      <input type="text" id="loverName" placeholder="Your Love's Name" autocomplete="off" required />
+      <button type="submit" id="calcBtn">Calculate Love 💖</button>
+    </form>
+    <button id="themeToggleBtn">Switch to Dark Red Theme</button>
+    <div class="footer">© Aryan Mishra</div>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (Math.random() * 14 + 18) + 'px';
+    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    heart.textContent = '❤️';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 9000);
+  }
+  setInterval(() => {
+    createHeart();
+    createHeart();
+    createHeart();
+  }, 500);
+
+  // Romantic doodles images (public domain / free)
+  const doodles = [
+    "https://cdn-icons-png.flaticon.com/512/616/616408.png",
+    "https://cdn-icons-png.flaticon.com/512/616/616489.png",
+    "https://cdn-icons-png.flaticon.com/512/616/616492.png",
+    "https://cdn-icons-png.flaticon.com/512/616/616459.png",
+    "https://cdn-icons-png.flaticon.com/512/616/616465.png"
+  ];
+
+  // Updated messages based on percentage
+  function getRomanticMessage(score) {
+    if (score >= 95) return "💞 Soulmates! Your connection is magical and eternal. Treasure it forever! 💫";
+    else if (score >= 85) return "💖 Lovebirds in perfect harmony! Your hearts beat as one. Keep the fire alive! 🔥";
+    else if (score >= 70) return "💕 Such a sweet bond blossoming. Nurture it with kindness and care! 🌸";
+    else if (score >= 55) return "😊 A promising love story is unfolding. Embrace every moment with joy! 🌈";
+    else if (score >= 40) return "🌱 Love grows slowly but surely — keep your hearts open and patient. 🌷";
+    else return "😅 Oops! Not quite there yet. Keep charming and maybe try again! 😉";
+  }
+
+  const loveForm = document.getElementById('loveForm');
+  let currentTheme = 'pink'; // default
+
+  // Theme toggle button
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  themeToggleBtn.onclick = () => {
+    if (currentTheme === 'pink') {
+      currentTheme = 'red';
+      document.body.classList.remove('pinkTheme');
+      document.body.classList.add('redTheme');
+      themeToggleBtn.textContent = "Switch to Pink Theme";
+    } else {
+      currentTheme = 'pink';
+      document.body.classList.remove('redTheme');
+      document.body.classList.add('pinkTheme');
+      themeToggleBtn.textContent = "Switch to Dark Red Theme";
+    }
+  };
+
+  loveForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const yourName = document.getElementById('yourName').value.trim();
+    const loverName = document.getElementById('loverName').value.trim();
+    if (!yourName || !loverName) return;
+
+    // Love calculation: deterministic hash for same pairs
+    function hashCode(str) {
+      let hash = 0;
+      for(let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0; // Convert to 32bit integer
+      }
+      return Math.abs(hash);
+    }
+    // Combine names in sorted order for order-independence
+    const combined = [yourName.toLowerCase(), loverName.toLowerCase()].sort().join('');
+    let lovePercent = (hashCode(combined) % 51) + 50; // 50-100%
+
+    const romanticMessage = getRomanticMessage(lovePercent);
+    const randomDoodle = doodles[Math.floor(Math.random() * doodles.length)];
+
+    // Create modal
+    const modal = document.createElement('div');
+    modal.id = 'resultModal';
+
+    const content = document.createElement('div');
+    content.id = 'resultContent';
+    content.className = currentTheme === 'pink' ? 'pinkTheme' : 'redTheme';
+
+    const closeBtn = document.createElement('span');
+    closeBtn.id = 'closeBtn';
+    closeBtn.innerText = '❌';
+    closeBtn.onclick = () => modal.remove();
+
+    const resultText = document.createElement('h2');
+    resultText.innerText = `${yourName} ❤️ ${loverName}`;
+
+    const percentElem = document.createElement('div');
+    percentElem.className = 'percent';
+    percentElem.innerText = `${lovePercent}%`;
+
+    const message = document.createElement('p');
+    message.innerText = romanticMessage;
+
+    const doodleImg = document.createElement('img');
+    doodleImg.src = randomDoodle;
+    doodleImg.alt = "Romantic Doodle";
+
+    // Download and copy buttons container
+    const btnContainer = document.createElement('div');
+
+    const downloadBtn = document.createElement('button');
+    downloadBtn.id = 'downloadBtn';
+    downloadBtn.innerText = "Download ❤️";
+    downloadBtn.onclick = async () => {
+      // Hide buttons before capture
+      btnContainer.style.display = 'none';
+      closeBtn.style.display = 'none';
+      // Wait a frame for the style to apply
+      await new Promise(r => requestAnimationFrame(r));
+
+      html2canvas(content, {useCORS: true}).then(canvas => {
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL();
+        a.download = "DilMilGaya_Result.png";
+        a.click();
+
+        // Restore buttons
+        btnContainer.style.display = '';
+        closeBtn.style.display = '';
+      });
+    };
+
+    const copyBtn = document.createElement('button');
+    copyBtn.id = 'copyBtn';
+    copyBtn.innerText = "Copy Result 📋";
+    copyBtn.onclick = () => {
+      navigator.clipboard.writeText(resultText.innerText + " - " + romanticMessage);
+      alert("Result copied to clipboard!");
+    };
+
+    btnContainer.appendChild(downloadBtn);
+    btnContainer.appendChild(copyBtn);
+
+    content.appendChild(closeBtn);
+    content.appendChild(resultText);
+    content.appendChild(percentElem);
+    content.appendChild(doodleImg);
+    content.appendChild(message);
+    content.appendChild(btnContainer);
+    modal.appendChild(content);
+    document.body.appendChild(modal);
+  });
+</script>
+</body>
+</html>
